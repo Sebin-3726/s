@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkillBridge AI</title>
+<style>
+:root{--bg:#f7f6f3;--card:#fff;--tx:#1d1d1b;--mut:#6b6a66;--bd:#e4e2dc;--ac:#0f6e56;--acbg:#e1f5ee;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#212120;--tx:#ececea;--mut:#9b9a95;--bd:#34332f;--ac:#5dcaa5;--acbg:#173a30;--on:#10241d}}
+:root[data-theme="dark"]{--bg:#161615;--card:#212120;--tx:#ececea;--mut:#9b9a95;--bd:#34332f;--ac:#5dcaa5;--acbg:#173a30;--on:#10241d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 0}h2{font-size:17px;margin:0 0 10px}p{margin:6px 0}
+.mut{color:var(--mut);font-size:14px}
+nav{display:flex;gap:6px;margin:14px 0}
+.tab{flex:1;padding:9px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}
+.tab.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+input:not([type=checkbox]),textarea{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{font:inherit;padding:8px 14px;border:0;border-radius:10px;background:var(--ac);color:var(--on);cursor:pointer}
+button.ghost{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+button.star{padding:4px 8px;background:var(--acbg);color:var(--ac)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.sp{justify-content:space-between}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{background:var(--acbg);color:var(--ac);padding:2px 10px;border-radius:99px;font-size:13px}
+.m{border-top:1px solid var(--bd);padding:10px 0}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.foot{margin-top:18px;text-align:center}
+.tab{padding:9px 2px;font-size:14px}
+.hero{padding:22px 4px 10px}.hero h2{font-size:26px;line-height:1.2}
+.stats{flex-wrap:nowrap;margin-bottom:16px}.stat{flex:1;text-align:center;margin:0}.stat b{display:block;font-size:22px;color:var(--ac)}
+.step{display:flex;gap:12px;align-items:flex-start}.step p{margin:2px 0 0}
+.link{background:none;color:var(--tx);padding:0;font-weight:700;text-decoration:underline}
+.av{width:56px;height:56px;border-radius:99px;background:var(--acbg);color:var(--ac);display:grid;place-items:center;font-size:24px;font-weight:700;margin-bottom:8px}.prof h2{margin:0}
+.sug{background:var(--acbg);border-radius:10px;padding:10px;margin-bottom:8px}.sug p{margin:4px 0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.slot{padding:8px 2px;font-size:13px;background:var(--acbg);color:var(--ac)}.slot:disabled{opacity:.4;cursor:not-allowed}
+.msgs{max-height:45vh;overflow-y:auto;margin:8px 0}.bub{max-width:85%;padding:8px 12px;border-radius:14px;margin:6px 0;background:var(--bg)}.bub p{margin:2px 0}.bub.me{margin-left:auto;background:var(--acbg)}
+[hidden]{display:none!important}
+select{width:100%;padding:10px;margin-bottom:8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+#aerr{color:#d1432f}
+.pf{border-top:1px solid var(--bd);padding:8px 0}.pf p{margin:4px 0}a{color:var(--ac);word-break:break-all}
+.att{max-width:100%;border-radius:10px;display:block;margin:4px 0}
+.num{background:var(--ac);color:var(--on);width:28px;height:28px;border-radius:99px;display:grid;place-items:center;flex:none;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>SkillBridge AI</h1>
+<p class="mut">Turn what you know into income.</p>
+<div id="me" class="row sp"></div>
+<nav id="nav">
+<button class="tab" data-a="tab" data-t="home">Home</button>
+<button class="tab" data-a="tab" data-t="workers">Skills</button>
+<button class="tab" data-a="tab" data-t="tasks">Tasks</button>
+<button class="tab" data-a="tab" data-t="chat">Chat</button>
+<button class="tab" data-a="tab" data-t="admin">Admin</button>
+</nav>
+<div id="err" class="card" hidden></div><div class="card mut" id="local-note"><b>GitHub Pages edition:</b> This version stores demo accounts and marketplace data in this browser only. It does not provide secure server-side authentication or cross-device syncing.</div>
+<div id="v"></div>
+<p class="mut foot">GitHub Pages edition · Browser-based demo storage and skill matching.</p>
+</main>
+<script>
+const BANK={"python":["python"],"html":["html"],"css":["css"],"javascript":["javascript","js"],"web development":["web development","website","web design","web dev"],"graphic design":["graphic design","poster","logo","canva","photoshop"],"video editing":["video editing","premiere","capcut","reels"],"social media":["social media","instagram","facebook","content creation","digital marketing","marketing","advertising","promote","promotion"],"cooking":["cooking","cook","chef","baking","cakes","snacks","catering","recipes"],"mobile repair":["mobile repair","phone repair","screen replacement"],"tutoring":["tutoring","teaching","tuition","coaching"],"photography":["photography","photographer","photoshoot"]};
+const extract=t=>{t=t.toLowerCase();return Object.keys(BANK).filter(s=>BANK[s].some(p=>new RegExp("\\b"+p+"\\b").test(t)))};
+const avg=w=>w.ratings.length?w.ratings.reduce((a,b)=>a+b,0)/w.ratings.length:3;
+let S={workers:[],tasks:[],hires:[],bookings:[],messages:[]},M={};
+// GitHub Pages has no Python/API server. This adapter provides a browser-only demo API.
+const DBKEY="skillbridge_github_demo_v1";
+const seed=()=>({users:[],workers:[
+{id:1,name:"Divya",desc:"I manage Instagram and Facebook pages for small businesses, create posts and plan content.",avail:true,ratings:[5],mine:false,owner:null,portfolio:[]},
+{id:2,name:"Sam",desc:"Phone repair and screen replacement for all major brands.",avail:false,ratings:[],mine:false,owner:null,portfolio:[]},
+{id:3,name:"Meera",desc:"I design posters and logos in Canva and Photoshop, and edit Instagram reels.",avail:true,ratings:[4],mine:false,owner:null,portfolio:[]},
+{id:4,name:"Anjali",desc:"Homemaker who loves cooking and baking. Can cater for small parties.",avail:true,ratings:[5],mine:false,owner:null,portfolio:[]},
+{id:5,name:"Arun",desc:"College student. I know Python, HTML, CSS and basic website development.",avail:true,ratings:[4,5],mine:false,owner:null,portfolio:[{id:1,title:"Portfolio website",desc:"Designed and coded my own portfolio site with HTML, CSS and a little JavaScript.",link:""},{id:2,title:"Attendance tracker",desc:"A small Python script that records class attendance and exports a monthly summary to CSV.",link:""}]}
+],tasks:[{id:1,title:"Website for my shop",desc:"Need a simple website using HTML and CSS for my small business."}],hires:[],bookings:[],messages:[],session:null,next:{user:1,worker:6,task:2,hire:1,booking:1,message:1,portfolio:3}});
+let DB;try{DB=JSON.parse(localStorage.getItem(DBKEY))||seed()}catch(e){DB=seed()}
+const saveDB=()=>localStorage.setItem(DBKEY,JSON.stringify(DB));
+const fail=(msg,status=400)=>{const e=new Error(String(status));e.msg=msg;throw e};
+const skillsOf=t=>extract(t||"");
+const current=()=>DB.users.find(u=>u.id===DB.session)||null;
+const publicUser=u=>u?({id:u.id,name:u.name,user_id:u.user_id,email:u.email,role:u.role}):null;
+const requireUser=()=>{const u=current();if(!u)fail("Please sign in.",401);return u};
+const simpleImprove=(name,desc,avail)=>{let text=String(desc||"").trim().replace(/\s+/g," ");if(text)text=text[0].toUpperCase()+text.slice(1);if(text&&!/[.!?]$/.test(text))text+=".";const sk=skillsOf(text);return `Hello, I’m ${name||"a freelancer"}. ${sk.length?"Core skills: "+sk.join(", ")+". ":""}${text}${avail?" I’m currently available and happy to discuss your requirements.":""}`};
+const api=async(path,method="GET",body)=>{
+ method=method.toUpperCase();body=body||{};let u=current();
+ if(path==="/me"&&method==="GET")return {user:publicUser(u)};
+ if(path==="/signup"&&method==="POST"){
+ const name=(body.name||"").trim(),uid=(body.user_id||"").trim(),email=(body.email||"").trim(),pw=body.password||"";
+ if(!name)fail("Please enter your full name.");if(!/^[A-Za-z0-9_]{3,20}$/.test(uid))fail("User ID must be 3-20 letters, numbers or underscores.");if(pw.length<6)fail("Password must be at least 6 characters.");if(email&&!email.includes("@"))fail("Please enter a valid email address.");if(DB.users.some(x=>x.user_id.toLowerCase()===uid.toLowerCase()))fail("That User ID is already taken.",409);
+ const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(pw));const password_hash=Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("");
+ const nu={id:DB.next.user++,name,user_id:uid,email,role:["provider","customer","both"].includes(body.role)?body.role:"both",password_hash};DB.users.push(nu);DB.session=nu.id;saveDB();return {user:publicUser(nu)};
+ }
+ if(path==="/login"&&method==="POST") {const uid=(body.user_id||"").toLowerCase();const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(body.password||""));const ph=Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,"0")).join("");const found=DB.users.find(x=>x.user_id.toLowerCase()===uid&&x.password_hash===ph);if(!found)fail("Wrong User ID or password.",401);DB.session=found.id;saveDB();return {user:publicUser(found)};}
+ if(path==="/logout"&&method==="POST"){DB.session=null;saveDB();return {ok:true};}
+ if(path==="/state"&&method==="GET"){u=requireUser();return {workers:DB.workers.map(w=>({...w,mine:w.owner===u.id,portfolio:w.portfolio||[]})).sort((a,b)=>b.id-a.id),tasks:[...DB.tasks].sort((a,b)=>b.id-a.id),hires:DB.hires,bookings:DB.bookings,messages:DB.messages};}
+ requireUser();
+ if(path==="/workers"&&method==="POST"){if(!body.name?.trim()||!body.desc?.trim())fail("name and desc are required");const w={id:DB.next.worker++,name:body.name.trim(),desc:body.desc.trim(),avail:body.avail!==false,ratings:[],mine:true,owner:u.id,portfolio:[]};DB.workers.push(w);saveDB();return {id:w.id,skills:skillsOf(w.desc)};}
+ let m=path.match(/^\/workers\/(\d+)$/);if(m){const id=+m[1],w=DB.workers.find(x=>x.id===id);if(method==="PATCH"){if(!w)fail("worker not found",404);if(w.owner!==u.id)fail("You can only edit your own profile.",403);w.name=(body.name||w.name).trim();w.desc=(body.desc||w.desc).trim();if("avail" in body)w.avail=!!body.avail;saveDB();return {ok:true};}if(method==="DELETE"){if(!w)fail("worker not found",404);if(w.owner!==u.id)fail("You can only delete your own profile.",403);DB.workers=DB.workers.filter(x=>x.id!==id);DB.bookings=DB.bookings.filter(x=>x.w!==id);DB.hires=DB.hires.filter(x=>x.w!==id);DB.messages=DB.messages.filter(x=>!DB.bookings.some(b=>b.id===x.b));saveDB();return {ok:true};}}
+ if(path==="/tasks"&&method==="POST"){if(!body.title?.trim()||!body.desc?.trim())fail("title and desc are required");const t={id:DB.next.task++,title:body.title.trim(),desc:body.desc.trim()};DB.tasks.push(t);saveDB();return {id:t.id,skills:skillsOf(t.title+" "+t.desc)};}
+ m=path.match(/^\/tasks\/(\d+)$/);if(m&&method==="DELETE"){DB.tasks=DB.tasks.filter(x=>x.id!==+m[1]);DB.hires=DB.hires.filter(x=>x.t!==+m[1]);saveDB();return {ok:true};}
+ m=path.match(/^\/tasks\/(\d+)\/matches$/);if(m&&method==="GET"){const t=DB.tasks.find(x=>x.id===+m[1]);if(!t)fail("task not found",404);const ts=skillsOf(t.title+" "+t.desc);return DB.workers.map(w=>{const hit=ts.filter(s=>skillsOf(w.desc).includes(s));return {worker_id:w.id,score:+(0.6*(ts.length?hit.length/ts.length:0)+0.2*(w.ratings.length?w.ratings.reduce((a,b)=>a+b,0)/w.ratings.length/5:0.6)+0.2*(w.avail?1:0)).toFixed(3),semantic:0,skill_overlap:ts.length?hit.length/ts.length:0,matched_skills:hit};}).sort((a,b)=>b.score-a.score).slice(0,5);}
+ if(path==="/hires"&&method==="POST"){if(!DB.hires.some(h=>h.t===+body.t&&h.w===+body.w))DB.hires.push({t:+body.t,w:+body.w,r:0});saveDB();return {ok:true};}
+ if(path==="/hires/rate"&&method==="POST"){const r=+body.r;if(r<1||r>5)fail("rating must be 1-5");const h=DB.hires.find(x=>x.t===+body.t&&x.w===+body.w&&x.r===0);if(h){h.r=r;const w=DB.workers.find(x=>x.id===h.w);if(w)w.ratings.push(r);}saveDB();return {ok:true};}
+ if(path==="/portfolio"&&method==="POST"){const w=DB.workers.find(x=>x.id===+body.w);if(!w||w.owner!==u.id)fail("You can only edit your own portfolio.",403);if(!body.title?.trim()||!body.desc?.trim())fail("Please add a title and a description.");if(body.link&&!/^https?:\/\//.test(body.link))fail("The link must start with http:// or https://");w.portfolio.push({id:DB.next.portfolio++,title:body.title.trim(),desc:body.desc.trim(),link:body.link||""});saveDB();return {ok:true};}
+ m=path.match(/^\/portfolio\/(\d+)$/);if(m&&method==="DELETE"){for(const w of DB.workers){const p=w.portfolio.find(x=>x.id===+m[1]);if(p&&w.owner===u.id){w.portfolio=w.portfolio.filter(x=>x.id!==+m[1]);saveDB();return {ok:true};}}fail("Portfolio item not found",404);}
+ if(path==="/portfolio/improve"&&method==="POST")return {text:polishText(body.desc||""),mode:"template"};
+ if(path==="/portfolio/summary"&&method==="POST"){const w=DB.workers.find(x=>x.id===+body.w);if(!w)fail("profile not found",404);return {text:simpleImprove(w.name,w.desc,true),mode:"template"};}
+ if(path==="/bookings"&&method==="POST"){if(!body.customer||!body.slot||!body.w)fail("w, customer and slot are required");if(DB.bookings.some(x=>x.w===+body.w&&x.slot===body.slot))fail("slot already booked",409);const b={id:DB.next.booking++,w:+body.w,customer:body.customer,slot:body.slot};DB.bookings.push(b);saveDB();return {id:b.id};}
+ if(path==="/messages"&&method==="POST"){if(!["customer","worker"].includes(body.from))fail("from must be customer or worker");if(!DB.bookings.some(x=>x.id===+body.b))fail("booking not found",404);if(body.kind==="location"&&!body.text&&body.lat==null)fail("Share your location or type a place.");if(body.kind!=="location"&&!body.text?.trim())fail("A message can’t be empty.");DB.messages.push({id:DB.next.message++,b:+body.b,from:body.from,text:body.text||"",kind:body.kind||"text",file:body.file||null,name:body.name||null,lat:body.lat??null,lng:body.lng??null});saveDB();return {ok:true};}
+ if(path==="/polish"&&method==="POST"){if(!body.text?.trim())fail("text is required");return {text:polishText(body.text),mode:"template"};}
+ if(path==="/improve"&&method==="POST"){if(!body.desc?.trim())fail("desc is required");return {text:simpleImprove(body.name,body.desc,body.avail!==false),mode:"template"};}
+ if(path.startsWith("/search?")&&method==="GET"){const params=new URLSearchParams(path.split("?")[1]);const q=(params.get("q")||"").toLowerCase().trim(),kind=params.get("type");const arr=kind==="tasks"?DB.tasks:DB.workers;const ids=arr.map(x=>({x,score:(q.split(/\s+/).filter(Boolean).filter(word=>(kind==="tasks"?x.title+" "+x.desc:x.name+" "+x.desc).toLowerCase().includes(word)).length)})).filter(z=>z.score>0).sort((a,b)=>b.score-a.score).map(z=>z.x.id);return {ids,skills:skillsOf(q)};}
+ if(path==="/reset"&&method==="POST"){DB=seed();saveDB();return {ok:true};}
+ fail("This feature is not available in the GitHub-only edition.",501);
+};
+async function load(){
+try{ME=(await api("/me")).user;$("#err").hidden=true;if(!ME){render();return}S=await api("/state");
+if(open){try{const ms=await api("/tasks/"+open+"/matches");M[open]=ms.map(m=>({w:S.workers.find(x=>x.id===m.worker_id),sc:m.score,hit:m.matched_skills})).filter(m=>m.w)}catch(e){}}}
+catch(e){if(e.message==="401")ME=null;else {$("#err").hidden=false;$("#err").textContent=e.msg||"Could not load local demo data. Check browser storage settings."}}
+render()}
+let tab="home",open=null,q="",pid=null,editing=false,SUG="",SRw=null,SRt=null,qt=0,cid=null,role="customer",DR="",PS="";
+let ME=null,AT="in",PF="",SM="";
+const $=s=>document.querySelector(s);
+const hit=(txt,k)=>{const t=txt.toLowerCase();return k.toLowerCase().split(/\s+/).filter(Boolean).every(w=>t.includes(w))};
+const fw=()=>q.trim()?(SRw?SRw.map(id=>S.workers.find(w=>w.id===id)).filter(Boolean):S.workers.filter(w=>hit(w.name+" "+w.desc,q))):S.workers;
+const ft=()=>q.trim()?(SRt?SRt.map(id=>S.tasks.find(t=>t.id===id)).filter(Boolean):S.tasks.filter(t=>hit(t.title+" "+t.desc,q))):S.tasks;
+const und=()=>{const u=extract(q);return u.length?`<div class="chips"><span class="mut">Understood as:</span>${u.map(s=>`<span class="chip">${esc(s)}</span>`).join("")}</div>`:""};
+const cross=()=>{if(!q.trim())return"";
+if(tab==="tasks"){const r=fw().slice(0,5);return r.length?`<h2>People who match your search</h2>`+r.map(w=>`<div class="card"><div class="row sp"><b>${esc(w.name)}</b><span class="mut">${w.ratings.length?"★ "+avg(w).toFixed(1):"New"}</span></div><div class="chips">${chips(extract(w.desc))}</div><button data-a="prof" data-id="${w.id}">View profile and book</button></div>`).join(""):""}
+const r=ft().slice(0,5);return r.length?`<h2>Open tasks that match your search</h2>`+r.map(t=>`<div class="card"><b>${esc(t.title)}</b><div class="chips">${chips(extract(t.title+" "+t.desc))}</div><button data-a="gotask" data-id="${t.id}">View task</button></div>`).join(""):""};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const chips=a=>a.length?a.map(s=>`<span class="chip">${esc(s)}</span>`).join(""):`<span class="mut">No skills detected yet</span>`;
+
+const vHome=()=>`<div class="hero"><h2>Your skills are worth more than you think.</h2><p>SkillBridge AI turns what you already know into real earning opportunities, with no degree or experience required.</p><div class="row"><button data-a="tab" data-t="workers">Offer my skills</button><button class="ghost" data-a="tab" data-t="tasks">Hire someone</button></div></div>
+<div class="row stats"><div class="card stat"><b>${S.workers.length}</b><span class="mut">skilled people</span></div><div class="card stat"><b>${S.tasks.length}</b><span class="mut">open tasks</span></div><div class="card stat"><b>${S.hires.length}</b><span class="mut">hires made</span></div></div>
+<h2>How it works</h2>
+${[["Share your skills","Describe what you can do in your own words."],["AI understands you","NLP spots your skills automatically."],["Get matched","Tasks are ranked by how well you fit."],["Earn and grow","Reviews build your professional profile."]].map((s,i)=>`<div class="card step"><span class="num">${i+1}</span><div><b>${s[0]}</b><p class="mut">${s[1]}</p></div></div>`).join("")}
+<h2>Made for everyone</h2>
+<div class="card"><p><b>Arun</b>, a student who knows Python, builds websites for small shops.</p><p><b>Anjali</b>, a homemaker, takes catering orders for local parties.</p><p><b>Rahul</b>, a shop owner, finds a designer in minutes.</p></div>`;
+const vWorkers=()=>`<div class="card"><h2>Offer your skills</h2>
+<input id="wn" placeholder="Your name">
+<textarea id="wd" rows="3" placeholder="Describe what you can do, e.g. I know Python, HTML and CSS"></textarea>
+<div id="wc" class="chips">${chips([])}</div>
+<label class="row"><input type="checkbox" id="wa" checked> Available for work</label>
+<div id="sug"></div><div class="row"><button data-a="addw">Add profile</button><button class="ghost" data-a="improve">✨ Improve with AI</button></div></div><input id="q" placeholder="Search or describe what you need, e.g. someone to handle my social media" value="${esc(q)}"><div id="und">${und()}</div><div id="list">${wlist()}</div><div id="cross">${cross()}</div>`;
+const wlist=()=>fw().map(w=>`<div class="card"><div class="row sp"><b>${esc(w.name)}</b><span class="mut">${w.ratings.length?"★ "+avg(w).toFixed(1):"New"}</span></div><p>${esc(w.desc)}</p><div class="chips">${chips(extract(w.desc))}</div><button class="ghost" data-a="avail" data-id="${w.id}">${w.avail?"Available":"Unavailable"} · tap to change</button> <button data-a="prof" data-id="${w.id}">View profile and book</button></div>`).join("")||`<p class="mut">No matches.</p>`;
+
+function matchesHtml(t){
+return (M[t.id]||[]).map(m=>{
+const h=S.hires.find(x=>x.t===t.id&&x.w===m.w.id);
+const act=!h?`<button data-a="hire" data-k="${t.id}" data-id="${m.w.id}">Hire</button>`:h.r?`<span class="mut">Hired · rated ${h.r}★</span>`:`<span class="mut">Hired · rate:</span>`+[1,2,3,4,5].map(n=>`<button class="star" data-a="rate" data-k="${t.id}" data-id="${m.w.id}" data-n="${n}">${n}★</button>`).join("");
+return `<div class="m"><div class="row sp"><button class="link" data-a="prof" data-id="${m.w.id}">${esc(m.w.name)}</button><span>${Math.round(Math.min(1,m.sc)*100)}% match</span></div><div class="bar"><i style="width:${Math.min(100,m.sc*100)}%"></i></div><div class="chips">${chips(m.hit)}</div><div class="row">${act}</div></div>`}).join("")||`<p class="mut">No workers yet.</p>`}
+
+const vTasks=()=>`<div class="card"><h2>Post a task</h2>
+<input id="tt" placeholder="Task title">
+<textarea id="td" rows="3" placeholder="What do you need done?"></textarea>
+<div id="tc" class="chips">${chips([])}</div>
+<button data-a="addt">Post task</button></div><input id="q" placeholder="Search tasks, e.g. who needs a website" value="${esc(q)}"><div id="und">${und()}</div><div id="list">${tlist()}</div><div id="cross">${cross()}</div>`;
+const tlist=()=>ft().map(t=>`<div class="card"><b>${esc(t.title)}</b><p>${esc(t.desc)}</p><div class="chips">${chips(extract(t.title+" "+t.desc))}</div><button class="ghost" data-a="open" data-id="${t.id}">${open===t.id?"Hide matches":"Find matches"}</button>${open===t.id?matchesHtml(t):""}</div>`).join("")||`<p class="mut">No matches.</p>`;
+
+function vAdmin(){
+const sup={};S.workers.forEach(w=>extract(w.desc).forEach(s=>sup[s]=(sup[s]||0)+1));
+const sk=Object.keys(sup).sort((a,b)=>sup[b]-sup[a]).map(s=>`<span class="chip">${esc(s)} · ${sup[s]}</span>`).join("");
+return `<div class="card"><h2>Platform overview</h2><p>${S.workers.length} workers · ${S.tasks.length} tasks · ${S.hires.length} hires</p><p class="mut">Skills on offer</p><div class="chips">${sk||"—"}</div></div>
+<div class="card"><h2>Manage</h2>${S.workers.map(w=>`<div class="row sp"><span>${esc(w.name)}</span><button class="ghost" data-a="delw" data-id="${w.id}">Remove</button></div>`).join("")}${S.tasks.map(t=>`<div class="row sp"><span>${esc(t.title)}</span><button class="ghost" data-a="delt" data-id="${t.id}">Remove</button></div>`).join("")}</div>
+<button class="ghost" data-a="reset">Reset demo data</button>`}
+
+const slotsFor=()=>{const out=[],now=new Date();for(let d=1;d<=3;d++){const x=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d),lb=x.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"});for(const t of ["10:00","14:00","17:00"])out.push(lb+" · "+t)}return out};
+const bookCard=w=>{if(!w.avail)return`<div class="card"><h2>Book a slot</h2><p class="mut">${esc(w.name)} is not taking bookings right now.</p></div>`;
+const taken=S.bookings.filter(b=>b.w===w.id).map(b=>b.slot);
+return`<div class="card"><h2>Book a slot with ${esc(w.name)}</h2><input id="bn" placeholder="Your name" value="${esc(ME?ME.name:"")}"><div class="slots">${slotsFor().map(s=>taken.includes(s)?`<button class="slot" disabled>${s}</button>`:`<button class="slot" data-a="book" data-id="${w.id}" data-s="${s}">${s}</button>`).join("")}</div><p class="mut">After booking, you can chat with ${esc(w.name)}.</p></div>`};
+const bname=b=>{const w=S.workers.find(x=>x.id===b.w);return w?w.name:"(removed)"};
+const showPs=(box,mode)=>{box.innerHTML=`<div class="sug"><p class="mut">${mode==="llm"?"AI-polished version":"Suggested version (grammar and tone fixes)"}</p><p>${esc(PS)}</p><div class="row"><button data-a="usepsug">Use this</button><button class="ghost" data-a="nopsug">Dismiss</button></div></div>`};
+function vChat(){
+if(!cid)return`<h2>Your chats</h2>`+(S.bookings.length?S.bookings.slice().reverse().map(b=>{const ms=S.messages.filter(m=>m.b===b.id),l=ms[ms.length-1];return`<div class="card"><div class="row sp"><b>${esc(bname(b))}</b><span class="mut">${esc(b.slot)}</span></div><p class="mut">Booked by ${esc(b.customer)} · ${l?esc(prev(l)):"No messages yet"}</p><button data-a="chat" data-id="${b.id}">Open chat</button></div>`}).join(""):`<div class="card"><p class="mut">No chats yet. Open a profile, book a slot, and your chat starts here.</p></div>`);
+const b=S.bookings.find(x=>x.id===cid);if(!b){cid=null;return vChat()}
+const ms=S.messages.filter(m=>m.b===cid);
+return`<button class="ghost" data-a="chatback">← All chats</button><div class="card"><div class="row sp"><b>${esc(bname(b))} with ${esc(b.customer)}</b><span class="mut">${esc(b.slot)}</span></div><div class="msgs">${ms.length?ms.map(m=>`<div class="bub ${m.from==="customer"?"me":""}"><span class="mut">${esc(m.from==="customer"?b.customer:bname(b))}</span>${msgBody(m)}</div>`).join(""):`<p class="mut">Say hello and agree on the details.</p>`}</div><div class="row"><span class="mut">Sending as:</span><button class="${role==="customer"?"":"ghost"}" data-a="role" data-r="customer">${esc(b.customer)}</button><button class="${role==="worker"?"":"ghost"}" data-a="role" data-r="worker">${esc(bname(b))}</button></div><textarea id="cm" rows="3" placeholder="Type a message…">${esc(DR)}</textarea><div class="row"><button class="ghost" data-a="loc">📍 Location</button><button class="ghost" data-a="pick" data-t="fph">📷 Photo</button><button class="ghost" data-a="pick" data-t="fdoc">📎 Document</button></div><div id="locbox"></div><input type="file" id="fph" accept="image/*" hidden><input type="file" id="fdoc" accept=".pdf,.doc,.docx,.txt,.csv,.xls,.xlsx,.ppt,.pptx" hidden><div id="psug"></div><div class="row"><button data-a="send">Send</button><button class="ghost" data-a="polish">✨ Polish with AI</button></div></div>`}
+const vAuth=()=>`<div class="card"><div class="row"><button class="${AT==="in"?"":"ghost"}" data-a="authtab" data-t="in">Sign in</button><button class="${AT==="up"?"":"ghost"}" data-a="authtab" data-t="up">Sign up</button></div>`+(AT==="in"?
+`<h2>Welcome back</h2><input id="lu" placeholder="User ID" autocomplete="username"><input id="lp" type="password" placeholder="Password" autocomplete="current-password"><button data-a="signin">Sign in</button>`:
+`<h2>Create your account</h2><input id="sn" placeholder="Full name"><input id="su" placeholder="User ID (letters, numbers, _)" autocomplete="username"><input id="se" type="email" placeholder="Email (optional)"><select id="sr"><option value="both">I want to offer skills and hire people</option><option value="provider">I want to offer my skills</option><option value="customer">I want to hire people</option></select><input id="sp" type="password" placeholder="Password (at least 6 characters)" autocomplete="new-password"><input id="sp2" type="password" placeholder="Confirm password" autocomplete="new-password"><button data-a="signup">Create account</button>`)+`<p id="aerr"></p></div>`;
+const sugBox=(mode,text,use,no,label="Use this")=>`<div class="sug"><p class="mut">${mode==="llm"?"AI rewrite":"Suggested rewrite (template mode)"}</p><p>${esc(text)}</p><div class="row"><button data-a="${use}">${label}</button><button class="ghost" data-a="${no}">Dismiss</button></div></div>`;
+const portCard=w=>{const items=w.portfolio||[],mine=!!w.mine||!!(ME&&w.owner&&w.owner===ME.user_id);
+return`<div class="card"><h2>Portfolio</h2>`+(items.length?items.map(p=>`<div class="pf"><div class="row sp"><b>${esc(p.title)}</b>${mine?`<button class="ghost" data-a="delpf" data-id="${p.id}">Remove</button>`:""}</div><p>${esc(p.desc)}</p>${/^https?:\/\//.test(p.link||"")?`<a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.link)}</a>`:""}<div class="chips">${chips(extract(p.title+" "+p.desc))}</div></div>`).join(""):`<p class="mut">${mine?"Add your first project below.":"No portfolio items yet."}</p>`)+(mine?`<h2>Add a project</h2><input id="pt" placeholder="Project title"><textarea id="pd" rows="3" placeholder="What was it, what did you do, and which tools did you use?"></textarea><input id="pl" placeholder="Link (optional, starts with https://)"><div id="gsug"></div><div class="row"><button data-a="addpf" data-id="${w.id}">Add to portfolio</button><button class="ghost" data-a="pimprove">✨ Improve with AI</button></div><div id="ssug"></div><button class="ghost" data-a="psummary" data-id="${w.id}">✨ Write my professional summary</button>`:"")+`</div>`};
+const mapUrl=m=>m.lat!=null?`https://www.openstreetmap.org/?mlat=${+m.lat}&mlon=${+m.lng}#map=16/${+m.lat}/${+m.lng}`:`https://www.openstreetmap.org/search?query=${encodeURIComponent(m.text||"")}`;
+const okSrc=u=>/^(\/api\/files\/|data:image\/)/.test(u||"");
+const msgBody=m=>m.kind==="location"?`<p>📍 ${m.text?esc(m.text):"Shared location"}${m.lat!=null?` <span class="mut">(${(+m.lat).toFixed(4)}, ${(+m.lng).toFixed(4)})</span>`:""}</p><a href="${mapUrl(m)}" target="_blank" rel="noopener noreferrer">Open in maps</a>`
+:m.kind==="image"?(okSrc(m.file)?`<img class="att" src="${esc(m.file)}" alt="${esc(m.name||"Photo")}">`:"")+`<p class="mut">${esc(m.name||"Photo")}</p>`
+:m.kind==="file"?`<p>📎 ${esc(m.name||"Document")}</p>`+(/^(\/api\/files\/|data:)/.test(m.file||"")?`<a href="${esc(m.file)}" download="${esc(m.name||"attachment")}">Download</a>`:`<span class="mut">${esc(m.size||"")}</span>`)
+:`<p>${esc(m.text)}</p>`;
+const prev=l=>l.kind==="location"?"📍 Location":l.kind==="image"?"📷 Photo":l.kind==="file"?"📎 "+(l.name||"Document"):l.text.slice(0,50);
+async function postLoc(o){DR=$("#cm").value;try{await api("/messages","POST",{b:cid,from:role,kind:"location",...o})}catch(e){}await load()}
+
+function vProf(){
+const w=S.workers.find(x=>x.id===pid);if(!w){pid=null;return vWorkers()}
+const jobs=S.hires.filter(h=>h.w===w.id).map(h=>({h,t:S.tasks.find(x=>x.id===h.t)})).filter(j=>j.t);
+const head=`<button class="ghost" data-a="back">← Back</button>`;
+if(editing)return head+`<div class="card"><h2>Edit profile</h2><input id="en" value="${esc(w.name)}"><textarea id="ed" rows="4">${esc(w.desc)}</textarea><div id="sug"></div><div class="row"><button data-a="saveprof">Save</button><button class="ghost" data-a="improve">✨ Improve with AI</button><button class="ghost" data-a="edit">Cancel</button></div></div>`;
+const rv=w.ratings.length?"★ "+avg(w).toFixed(1)+" · "+w.ratings.length+(w.ratings.length>1?" reviews":" review"):"No reviews yet";
+return head+`<div class="card prof"><div class="av">${esc(w.name[0].toUpperCase())}</div><h2>${esc(w.name)}</h2><p class="mut">${rv} · ${w.avail?"Available":"Unavailable"}</p><p>${esc(w.desc)}</p><div class="chips">${chips(extract(w.desc))}</div><div class="row"><button data-a="edit">Edit profile</button><button class="ghost" data-a="avail" data-id="${w.id}">${w.avail?"Mark unavailable":"Mark available"}</button></div></div>${portCard(w)}<div class="card"><h2>Work history</h2>${jobs.length?jobs.map(j=>`<div class="row sp"><span>${esc(j.t.title)}</span><span class="mut">${j.h.r?j.h.r+"★":"In progress"}</span></div>`).join(""):`<p class="mut">No jobs yet.</p>`}</div>`+bookCard(w)}
+function render(){
+$("#nav").hidden=!ME;$("#me").innerHTML=ME?`<span class="mut">Signed in as <b>${esc(ME.name)}</b> (@${esc(ME.user_id)})</span><span class="row"><button class="ghost" data-a="myprof">My profile</button><button class="ghost" data-a="logout">Sign out</button></span>`:"";
+if(!ME){$("#v").innerHTML=vAuth();return}
+document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));$("#v").innerHTML=pid?vProf():({home:vHome,workers:vWorkers,tasks:vTasks,chat:vChat,admin:vAdmin})[tab]();const mg=$(".msgs");if(mg)mg.scrollTop=mg.scrollHeight}
+
+document.addEventListener("click",async e=>{
+const b=e.target.closest("[data-a]");if(!b)return;
+const a=b.dataset.a,id=+b.dataset.id,k=+b.dataset.k;
+if(a==="pick"){$("#"+b.dataset.t).click();return}
+if(a==="loc"){$("#locbox").innerHTML=`<div class="sug"><button data-a="geo">Use my current location</button><input id="lplace" placeholder="Or type a place or address" style="margin-top:8px"><button class="ghost" data-a="place">Share this place</button><p id="lmsg" class="mut"></p></div>`;return}
+if(a==="geo"){if(!navigator.geolocation){$("#lmsg").textContent="Location isn’t available here. Type a place instead.";return}
+$("#lmsg").textContent="Getting your location…";
+navigator.geolocation.getCurrentPosition(p=>postLoc({lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)}),()=>{$("#lmsg").textContent="Couldn’t get your location. Allow location access, or type a place instead."},{timeout:10000});return}
+if(a==="place"){const t=$("#lplace").value.trim();if(!t){$("#lplace").focus();return}postLoc({text:t});return}
+if(a==="pimprove"||a==="usepf"||a==="nopf"){const ds=$("#pd"),box=$("#gsug");
+if(a==="nopf"){box.innerHTML="";return}
+if(a==="usepf"){ds.value=PF;box.innerHTML="";return}
+if(!ds.value.trim()){ds.focus();return}
+box.innerHTML=`<p class="mut">Improving…</p>`;
+try{const r=await api("/portfolio/improve","POST",{title:$("#pt").value,desc:ds.value});PF=r.text;box.innerHTML=sugBox(r.mode,PF,"usepf","nopf")}catch(err){box.innerHTML=`<p class="mut">Couldn’t improve the text. Please try again.</p>`}return}
+if(a==="nosum"){$("#ssug").innerHTML="";return}
+if(a==="psummary"){const box=$("#ssug");box.innerHTML=`<p class="mut">Writing…</p>`;
+try{const r=await api("/portfolio/summary","POST",{w:id});SM=r.text;box.innerHTML=sugBox(r.mode,SM,"usesum","nosum","Use as my profile description")}catch(err){box.innerHTML=`<p class="mut">Couldn’t write the summary. Please try again.</p>`}return}
+if(a==="authtab"){AT=b.dataset.t;render();return}
+if(a==="signin"||a==="signup"){const g=i=>$("#"+i).value.trim(),box=$("#aerr");
+try{if(a==="signup"){if($("#sp").value!==$("#sp2").value){box.textContent="Passwords don’t match.";return}
+await api("/signup","POST",{name:g("sn"),user_id:g("su"),email:g("se"),role:$("#sr").value,password:$("#sp").value})}
+else await api("/login","POST",{user_id:g("lu"),password:$("#lp").value});
+tab="home";await load()}catch(err){box.textContent=err.msg||"Something went wrong. Please try again."}return}
+if(a==="logout"){try{await api("/logout","POST")}catch(err){}AT="in";ME=null;S={workers:[],tasks:[],hires:[],bookings:[],messages:[]};open=null;cid=null;pid=null;render();return}
+if(a==="polish"||a==="usepsug"||a==="nopsug"){const ta=$("#cm"),box=$("#psug");
+if(a==="nopsug"){box.innerHTML="";return}
+if(a==="usepsug"){ta.value=PS;box.innerHTML="";return}
+if(!ta.value.trim()){ta.focus();return}
+box.innerHTML=`<p class="mut">Checking…</p>`;
+try{const r=await api("/polish","POST",{text:ta.value});PS=r.text;showPs(box,r.mode)}catch(err){box.innerHTML=`<p class="mut">Couldn’t check the message. Please try again.</p>`}
+return}
+if(a==="improve"||a==="usesug"||a==="nosug"){
+const nm=$("#wn")||$("#en"),ds=$("#wd")||$("#ed"),box=$("#sug");
+if(a==="nosug"){box.innerHTML="";return}
+if(a==="usesug"){ds.value=SUG;box.innerHTML="";ds.dispatchEvent(new Event("input",{bubbles:true}));return}
+if(!ds.value.trim()){ds.focus();return}
+box.innerHTML=`<p class="mut">Improving…</p>`;
+try{const r=await api("/improve","POST",{name:nm.value,desc:ds.value,avail:($("#wa")||{checked:true}).checked});SUG=r.text;
+box.innerHTML=`<div class="sug"><p class="mut">${r.mode==="llm"?"AI rewrite":"Template suggestion (add an API key on the server for a full AI rewrite)"}</p><p>${esc(r.text)}</p><div class="row"><button data-a="usesug">Use this</button><button class="ghost" data-a="nosug">Dismiss</button></div></div>`}
+catch(err){box.innerHTML=`<p class="mut">Couldn’t improve the text. Please try again.</p>`}
+return}
+try{
+if(a==="tab"){tab=b.dataset.t;q="";SRw=SRt=null;pid=null;editing=false;window.scrollTo(0,0)}
+else if(a==="addw"){const n=$("#wn").value.trim(),d=$("#wd").value.trim();if(!n||!d){(n?$("#wd"):$("#wn")).focus();return}await api("/workers","POST",{name:n,desc:d,avail:$("#wa").checked})}
+else if(a==="addt"){const n=$("#tt").value.trim(),d=$("#td").value.trim();if(!n||!d){(n?$("#td"):$("#tt")).focus();return}const r=await api("/tasks","POST",{title:n,desc:d});open=r.id}
+else if(a==="avail"){const w=S.workers.find(x=>x.id===id);await api("/workers/"+id,"PATCH",{avail:!w.avail})}
+else if(a==="open")open=open===id?null:id;
+else if(a==="hire")await api("/hires","POST",{t:k,w:id});
+else if(a==="rate")await api("/hires/rate","POST",{t:k,w:id,r:+b.dataset.n});
+else if(a==="delw")await api("/workers/"+id,"DELETE");
+else if(a==="delt"){await api("/tasks/"+id,"DELETE");if(open===id)open=null}
+else if(a==="reset"){await api("/reset","POST");open=null}
+else if(a==="prof"){pid=id;window.scrollTo(0,0)}
+else if(a==="gotask"){tab="tasks";q="";SRw=SRt=null;open=id;window.scrollTo(0,0)}
+else if(a==="addpf"){const t=$("#pt").value.trim(),d=$("#pd").value.trim();if(!t||!d){(t?$("#pd"):$("#pt")).focus();return}await api("/portfolio","POST",{w:id,title:t,desc:d,link:$("#pl").value.trim()})}
+else if(a==="delpf"){await api("/portfolio/"+id,"DELETE")}
+else if(a==="usesum"){await api("/workers/"+pid,"PATCH",{desc:SM})}
+else if(a==="myprof"){const w=S.workers.find(x=>x.mine);tab="workers";pid=w?w.id:null;q="";window.scrollTo(0,0)}
+else if(a==="book"){const n=$("#bn").value.trim();if(!n){$("#bn").focus();return}const r=await api("/bookings","POST",{w:id,customer:n,slot:b.dataset.s});tab="chat";cid=r.id;pid=null;DR="";window.scrollTo(0,0)}
+else if(a==="chat"){cid=id;DR=""}
+else if(a==="chatback"){cid=null}
+else if(a==="role"){DR=$("#cm").value;role=b.dataset.r}
+else if(a==="send"){const t=$("#cm").value.trim();if(!t)return;await api("/messages","POST",{b:cid,from:role,text:t});DR=""}
+else if(a==="back"){pid=null;editing=false}
+else if(a==="edit")editing=!editing
+else if(a==="saveprof"){const n=$("#en").value.trim(),d=$("#ed").value.trim();if(n&&d){await api("/workers/"+pid,"PATCH",{name:n,desc:d});editing=false}}
+}catch(err){if(err.message==="401"){ME=null;render();return}if(err.message!=="409")$("#err").hidden=false}
+await load()});
+
+document.addEventListener("input",e=>{
+if(e.target.id==="q"){q=e.target.value;const paint=()=>{$("#und").innerHTML=und();$("#list").innerHTML=tab==="tasks"?tlist():wlist();$("#cross").innerHTML=cross()};paint();clearTimeout(qt);
+if(!q.trim()){SRw=SRt=null;paint()}
+else qt=setTimeout(async()=>{const qq=q;try{const[w,t]=await Promise.all(["workers","tasks"].map(k=>api("/search?type="+k+"&q="+encodeURIComponent(qq))));if(q===qq){SRw=w.ids;SRt=t.ids;paint()}}catch(err){}},250)}
+if(e.target.id==="wd")$("#wc").innerHTML=chips(extract(e.target.value));
+if(e.target.id==="td"||e.target.id==="tt")$("#tc").innerHTML=chips(extract($("#tt").value+" "+$("#td").value))});
+load();
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&!ME&&e.target.tagName==="INPUT"){const bt=document.querySelector('[data-a="signin"],[data-a="signup"]');if(bt)bt.click()}});
+document.addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f||!["fph","fdoc"].includes(e.target.id))return;
+const box=$("#locbox");if(f.size>5*1024*1024){box.innerHTML=`<p class="mut">That file is too large (max 5 MB).</p>`;return}
+box.innerHTML=`<p class="mut">Saving in this browser…</p>`;
+try{if(f.size>1200000)throw new Error("For browser storage, please keep attachments under 1.2 MB.");const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)});const kind=f.type.startsWith("image/")?"image":"file";await api("/messages","POST",{b:cid,from:role,kind,text:"",file:data,name:f.name,size:f.size});DR=$("#cm").value;await load()}catch(err){box.innerHTML=`<p class="mut">${esc(err.message)}</p>`}});
+</script>
+</body>
+</html>
